@@ -1,0 +1,317 @@
+ <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#5546c9">
+<title>EducaMais | Educação e Tecnologia</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Arial,sans-serif;
+ background:#f5f6ff;
+ color:#20213a;
+}
+header{
+ background:linear-gradient(135deg,#5143c8,#8065e9);
+ color:white;padding:25px 20px 30px;
+ border-radius:0 0 25px 25px;
+}
+.logo{font-size:25px;font-weight:bold}
+.logo span{color:#d8d0ff}
+header p{margin-top:9px;font-size:14px}
+.container{padding:20px;max-width:850px;margin:auto}
+.welcome{margin-bottom:20px}
+.welcome h2{font-size:22px}
+.welcome p{color:#777;margin-top:6px;font-size:14px}
+.search{
+ width:100%;padding:15px;border:1px solid #ddd;
+ border-radius:12px;margin:15px 0;font-size:15px;
+}
+.section-title{font-size:19px;margin:22px 0 14px}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
+}
+.card{
+ background:white;padding:17px;border-radius:15px;
+ box-shadow:0 3px 12px #25205b0c;
+ border:1px solid #eee;
+ cursor:pointer;transition:.2s;
+}
+.card:active{transform:scale(.97)}
+.card .symbol{font-size:26px;margin-bottom:10px}
+.card h3{font-size:15px;margin-bottom:6px}
+.card p{font-size:12px;color:#777;line-height:1.5}
+.highlight{
+ background:linear-gradient(120deg,#5143c8,#8065e9);
+ color:white;padding:20px;border-radius:17px;margin-top:18px;
+}
+.highlight p{font-size:13px;margin-top:8px;line-height:1.5}
+button{
+ border:0;padding:12px 17px;border-radius:10px;
+ background:#5948cc;color:white;font-weight:bold;
+ cursor:pointer;margin-top:12px;
+}
+button.secondary{background:#eee;color:#5143c8}
+.panel{
+ background:white;padding:18px;border-radius:15px;
+ margin-top:15px;line-height:1.7;
+}
+.panel input{
+ width:100%;padding:13px;border:1px solid #ddd;
+ border-radius:9px;margin-top:10px;
+}
+.task{padding:12px 0;border-bottom:1px solid #eee}
+.task button{padding:7px 10px;font-size:11px}
+.subject{margin-bottom:10px}
+footer{
+ text-align:center;color:#888;padding:30px 15px;
+ font-size:12px;
+}
+.hidden{display:none}
+nav{
+ display:flex;justify-content:space-around;gap:5px;
+ background:white;padding:13px 4px;
+ position:sticky;bottom:0;border-top:1px solid #eee;
+}
+nav button{
+ margin:0;background:transparent;color:#5143c8;
+ padding:8px 5px;font-size:12px;
+}
+@media(min-width:600px){
+ .grid{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">Educa<span>Mais</span></div>
+ <p>Educação e tecnologia para transformar o futuro.</p>
+</header>
+
+<main class="container">
+
+<section id="inicio">
+ <div class="welcome">
+  <h2>Bem-vindo ao EducaMais!</h2>
+  <p>Seu espaço de conhecimento começa aqui.</p>
+ </div>
+
+ <input class="search" id="busca"
+ placeholder="Pesquisar matérias e conteúdos..."
+ oninput="pesquisar()">
+
+ <h2 class="section-title">O que você deseja estudar?</h2>
+
+ <div class="grid" id="materias">
+  <div class="card" onclick="abrirMateria('Português')">
+   <div class="symbol">📖</div>
+   <h3>Português</h3>
+   <p>Gramática, leitura e interpretação.</p>
+  </div>
+  <div class="card" onclick="abrirMateria('Matemática')">
+   <div class="symbol">📐</div>
+   <h3>Matemática</h3>
+   <p>Cálculos, fórmulas e exercícios.</p>
+  </div>
+  <div class="card" onclick="abrirMateria('História')">
+   <div class="symbol">🏛️</div>
+   <h3>História</h3>
+   <p>Conheça o passado e suas histórias.</p>
+  </div>
+  <div class="card" onclick="abrirMateria('Geografia')">
+   <div class="symbol">🌎</div>
+   <h3>Geografia</h3>
+   <p>Países, mapas e sociedade.</p>
+  </div>
+  <div class="card" onclick="abrirMateria('Ciências')">
+   <div class="symbol">🔬</div>
+   <h3>Ciências</h3>
+   <p>Descobertas e conhecimentos.</p>
+  </div>
+  <div class="card" onclick="abrirMateria('Inglês')">
+   <div class="symbol">🌐</div>
+   <h3>Inglês</h3>
+   <p>Vocabulário e aprendizado.</p>
+  </div>
+  <div class="card" onclick="abrirMateria('Física')">
+   <div class="symbol">⚛️</div>
+   <h3>Física</h3>
+   <p>Energia, movimento e matéria.</p>
+  </div>
+  <div class="card" onclick="abrirMateria('Química')">
+   <div class="symbol">🧪</div>
+   <h3>Química</h3>
+   <p>Elementos e transformações.</p>
+  </div>
+  <div class="card" onclick="abrirMateria('Biologia')">
+   <div class="symbol">🧬</div>
+   <h3>Biologia</h3>
+   <p>Vida e natureza.</p>
+  </div>
+  <div class="card" onclick="abrirMateria('Educação Física')">
+   <div class="symbol">⚽</div>
+   <h3>Educação Física</h3>
+   <p>Esportes e movimento.</p>
+  </div>
+ </div>
+
+ <div class="highlight">
+  <h2>Seu futuro começa com o conhecimento!</h2>
+  <p>Estude, pratique e descubra novas possibilidades com o EducaMais.</p>
+  <button onclick="mostrar('simulados')">Começar a estudar</button>
+ </div>
+</section>
+
+<section id="detalhes" class="hidden">
+ <button class="secondary" onclick="mostrar('inicio')">← Voltar</button>
+ <div class="panel">
+  <h2 id="nomeMateria">Matéria</h2>
+  <p id="textoMateria">Bem-vindo à sua área de estudos.</p>
+  <p>Em breve, esta seção terá aulas, resumos, exercícios e materiais completos.</p>
+ </div>
+</section>
+
+<section id="simulados" class="hidden">
+ <h2 class="section-title">Simulados e questionários</h2>
+ <div class="panel">
+  <h3>Teste seus conhecimentos!</h3>
+  <p id="pergunta">Qual é o resultado de 8 × 7?</p>
+  <div id="opcoes">
+   <button onclick="responder(false)">54</button>
+   <button onclick="responder(true)">56</button>
+   <button onclick="responder(false)">64</button>
+  </div>
+  <p id="resultado"></p>
+  <button onclick="proxima()">Próxima questão</button>
+ </div>
+</section>
+
+<section id="tarefas" class="hidden">
+ <h2 class="section-title">Organizador de tarefas</h2>
+ <div class="panel">
+  <h3>Minhas atividades</h3>
+  <input id="novaTarefa" placeholder="Digite sua tarefa...">
+  <button onclick="adicionarTarefa()">Adicionar tarefa</button>
+  <div id="listaTarefas"></div>
+ </div>
+</section>
+
+<section id="biblioteca" class="hidden">
+ <h2 class="section-title">Biblioteca digital</h2>
+ <div class="panel">
+  <h3>Conhecimento ao seu alcance</h3>
+  <p>Este espaço será dedicado a livros, apostilas, resumos e materiais de estudo.</p>
+  <p>Os materiais poderão ser preparados para consulta offline nas próximas etapas.</p>
+ </div>
+</section>
+
+<section id="assistente" class="hidden">
+ <h2 class="section-title">EducaMais IA</h2>
+ <div class="panel">
+  <h3>Seu assistente de estudos</h3>
+  <p>Prepare suas dúvidas e organize o que deseja aprender.</p>
+  <input id="duvida" placeholder="Digite sua dúvida...">
+  <button onclick="consultar()">Enviar pergunta</button>
+  <p id="resposta"></p>
+  <p style="font-size:12px;color:#888;margin-top:12px">
+   Assistente demonstrativo. A conexão com uma inteligência artificial real será configurada posteriormente.
+  </p>
+ </div>
+</section>
+
+</main>
+
+<nav>
+ <button onclick="mostrar('inicio')">⌂<br>Início</button>
+ <button onclick="mostrar('simulados')">✎<br>Simulados</button>
+ <button onclick="mostrar('tarefas')">☷<br>Tarefas</button>
+ <button onclick="mostrar('biblioteca')">▤<br>Biblioteca</button>
+ <button onclick="mostrar('assistente')">✧<br>EducaMais IA</button>
+</nav>
+
+<footer>
+ <strong>EducaMais — Educação e Tecnologia</strong>
+ <p>Aprender é transformar o futuro.</p>
+</footer>
+
+<script>
+function mostrar(id){
+ document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+ window.scrollTo(0,0);
+}
+
+function abrirMateria(nome){
+ document.getElementById('nomeMateria').textContent=nome;
+ document.getElementById('textoMateria').textContent='Bem-vindo à área de '+nome+'.';
+ mostrar('detalhes');
+}
+
+function pesquisar(){
+ let termo=document.getElementById('busca').value.toLowerCase();
+ document.querySelectorAll('#materias .card').forEach(card=>{
+  card.style.display=card.innerText.toLowerCase().includes(termo)?'block':'none';
+ });
+}
+
+let respondida=false;
+function responder(correta){
+ if(respondida)return;
+ respondida=true;
+ document.getElementById('resultado').textContent=
+ correta?'Muito bem! Resposta correta!':'Não foi dessa vez. Tente novamente na próxima questão.';
+}
+function proxima(){
+ respondida=false;
+ document.getElementById('pergunta').textContent='Qual é o resultado de 9 × 6?';
+ document.getElementById('opcoes').innerHTML=
+ '<button onclick="responder(false)">45</button>'+
+ '<button onclick="responder(true)">54</button>'+
+ '<button onclick="responder(false)">63</button>';
+ document.getElementById('resultado').textContent='';
+}
+
+function adicionarTarefa(){
+ let campo=document.getElementById('novaTarefa');
+ let texto=campo.value.trim();
+ if(!texto)return;
+ let tarefas=JSON.parse(localStorage.getItem('educamais_tarefas')||'[]');
+ tarefas.push(texto);
+ localStorage.setItem('educamais_tarefas',JSON.stringify(tarefas));
+ campo.value='';
+ listarTarefas();
+}
+function listarTarefas(){
+ let tarefas=JSON.parse(localStorage.getItem('educamais_tarefas')||'[]');
+ document.getElementById('listaTarefas').innerHTML='';
+ tarefas.forEach((t,i)=>{
+  let div=document.createElement('div');
+  div.className='task';
+  let span=document.createElement('span');
+  span.textContent=t;
+  let btn=document.createElement('button');
+  btn.textContent='Concluir';
+  btn.onclick=()=>{
+   tarefas.splice(i,1);
+   localStorage.setItem('educamais_tarefas',JSON.stringify(tarefas));
+   listarTarefas();
+  };
+  div.append(span,btn);
+  document.getElementById('listaTarefas').appendChild(div);
+ });
+}
+function consultar(){
+ let texto=document.getElementById('duvida').value.trim();
+ document.getElementById('resposta').textContent=texto?
+ 'Sua pergunta foi registrada nesta demonstração. A inteligência artificial será conectada em uma próxima etapa.':
+ 'Digite uma pergunta primeiro.';
+}
+listarTarefas();
+</script>
+
+</body>
+  </html>
